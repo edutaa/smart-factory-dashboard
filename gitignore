@@ -1,0 +1,145 @@
+# ==========================================
+# Smart Factory Dashboard
+# Global Git Ignore
+# ==========================================
+
+
+# ----------------------------
+# Operating System
+# ----------------------------
+
+Thumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+
+# ----------------------------
+# IDE / Editor
+# ----------------------------
+
+.idea/
+*.iml
+*.iws
+*.ipr
+
+.vscode/
+!.vscode/extensions.json
+
+*.swp
+*.swo
+
+
+# ----------------------------
+# Frontend React / Vite
+# ----------------------------
+
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+frontend/.vite/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+
+# ----------------------------
+# Backend Spring Boot / Maven
+# ----------------------------
+
+backend/target/
+
+*.class
+*.jar
+
+backend/*.log
+
+.mvn/wrapper/maven-wrapper.jar
+
+
+# ----------------------------
+# Python Simulator
+# ----------------------------
+
+sensor-simulator/__pycache__/
+
+*.py[cod]
+
+*.venv/
+venv/
+env/
+
+
+# ----------------------------
+# Environment
+# ----------------------------
+
+.env
+.env.*
+!.env.example
+
+
+# ----------------------------
+# Docker Runtime Data
+# ----------------------------
+
+mosquitto/data/*
+mosquitto/log/*
+
+!mosquitto/data/.gitkeep
+!mosquitto/log/.gitkeep
+
+
+# ----------------------------
+# Logs
+# ----------------------------
+
+*.log
+logs/
+
+
+# ----------------------------
+# Database
+# ----------------------------
+
+*.db
+*.sqlite
+*.sqlite3
+
+
+# ----------------------------
+# Temporary files
+# ----------------------------
+
+tmp/
+temp/
+.cache/
+
+*.tmp
+*.bak
+
+
+# ----------------------------
+# Misc
+# ----------------------------
+
+*.pid
+*.seed
+*.orig
+
+
+# ----------------------------
+# Spring Tools Suite
+# ----------------------------
+
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+HELP.md

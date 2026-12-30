@@ -1,0 +1,153 @@
+/*
+ * Gestaltung nach den Grundsätzen für Prozessvisualisierung (ISA-101):
+ *
+ * - neutraler, heller Grund für helle Hallen und Leitstände
+ * - Signalfarben nur für Abweichungen (Rot = Störung, Gelb = Warnung)
+ * - Systemschrift, keine externen Ressourcen (Anlagennetz ohne Internet)
+ * - keine Schatten, Verläufe, Rundungen oder Animationen
+ */
+
+:root {
+
+  --ground: #c9cdcf;
+  --surface: #e6e8e9;
+  --field: #ffffff;
+  --line: #8d9397;
+  --line-soft: #c0c5c8;
+
+  --text: #1d2124;
+  --text-soft: #4a5054;
+
+  --error: #b40000;
+  --warning: #f5c400;
+  --stopped: #6b7074;
+  --running: #2f6b3a;
+
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--ground);
+  color-scheme: light;
+
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+
+body {
+  min-width: 320px;
+}
+
+
+/* Statusflächen, gemeinsam für Kopfzeile und Maschinenfelder */
+
+.status-error {
+  background: var(--error);
+  color: #ffffff;
+}
+
+.status-warning {
+  background: var(--warning);
+  color: #000000;
+}
+
+.status-stopped {
+  background: var(--stopped);
+  color: #ffffff;
+}
+
+/* Normalzustand bleibt zurückhaltend: nur ein Farbfeld, keine Fläche */
+
+.status-running {
+  background: var(--field);
+  color: var(--text);
+}
+
+.status-running::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  background: var(--running);
+}
+
+
+/* Kopfzeile */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-right: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.counters li {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+}
+
+.connection {
+  padding: 3px 0;
+}
+
+.connection-lost {
+  padding: 3px 10px;
+  background: var(--error);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.clock {
+  white-space: nowrap;
+}
+
+
+/* Maschinenfelder */
+
+.machines {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+}
+
+.machines-empty {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
